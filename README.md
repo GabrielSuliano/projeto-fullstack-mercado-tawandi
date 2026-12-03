@@ -110,7 +110,7 @@ POST api/index.php?rota=admin.produtos.excluir
 
 ## Inicialização administrativa
 
-A conexão contém uma rotina de inicialização com conta administrativa fixa e produtos demonstrativos. Não use a conta em ambiente público; consulte [configuração e limites](docs/SETUP.md). Credenciais não são reproduzidas aqui.
+A conexão HTTP não inicializa dados nem cria contas. A preparação é explícita por CLI: consulte [configuração local](docs/SETUP.md).
 
 ## Status
 
@@ -124,4 +124,4 @@ O banco relaciona `usuarios` 1:N `pedidos`, `pedidos` 1:N `pedido_itens` e `prod
 
 ## Testes e evolução
 
-Não há suíte automatizada ou deploy confirmado. Esta revisão leu rotas, autenticação, pedidos e esquema sem executar a aplicação: a conexão inicializa dados automaticamente. Prioridades: retirar conta fixa do bootstrap em futura alteração de código, separar migrations do HTTP e testar sessão/pedidos/CSRF. Não há licença versionada.
+A conexão HTTP não inicializa dados nem cria contas. A preparação é explícita por CLI: consulte [configuração local](docs/SETUP.md).

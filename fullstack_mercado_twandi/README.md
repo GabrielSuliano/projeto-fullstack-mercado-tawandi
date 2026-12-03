@@ -43,7 +43,7 @@ Se seu MySQL for diferente, ajuste no `database.php` ou configure variaveis de a
 
 ## Seed inicial
 
-A primeira conexão inicializa tabelas, produtos e conta administrativa fixa. Credenciais não são reproduzidas aqui. Leia [configuração e limites](../docs/SETUP.md) e use banco isolado.
+A conexão HTTP não inicializa dados nem cria contas. A preparação é explícita por CLI: consulte [configuração local](../docs/SETUP.md).
 
 Painel admin:
 - `http://localhost/fullstack_mercado_twandi/public/admin.php`

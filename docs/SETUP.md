@@ -1,19 +1,20 @@
-# Configuração local e efeitos de inicialização
+# Configuração local
 
-Requer PHP 8+, PDO MySQL/mbstring, MySQL/MariaDB e rede para dependências frontend via CDN. Sirva `fullstack_mercado_twandi/public/` mantendo o backend adjacente: o proxy PHP inclui o roteador por caminho relativo.
+Requer PHP 8+, PDO MySQL/mbstring e MySQL/MariaDB. Use um banco local novo e isolado.
 
-Configure `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS` no processo PHP. [.env.example](../.env.example) é referência: **não há loader dotenv**. Crie banco local novo `mercado_tawandi` e revise `database/schema.sql` antes de importação manual.
+1. Configure `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS` no processo PHP. Não há loader dotenv.
+2. Crie o banco vazio e revise `fullstack_mercado_twandi/database/schema.sql`.
+3. Defina `SETUP_ADMIN_EMAIL` e `SETUP_ADMIN_PASSWORD` no ambiente local; use uma senha exclusiva com pelo menos 12 caracteres.
+4. Na raiz do repositório, execute `php scripts/setup.php`.
+5. Remova as variáveis `SETUP_ADMIN_*` do ambiente após o comando.
+6. Sirva somente `fullstack_mercado_twandi/public/`, mantendo o backend adjacente.
 
-## Efeitos ao abrir a aplicação
+O setup CLI cria o esquema, garante a coluna administrativa e inclui produtos demonstrativos. Ele cria uma conta administrativa somente se o e-mail informado ainda não existir. Nunca promove, reseta ou modifica uma conta existente. Se o e-mail já pertencer a um usuário comum, escolha outro e-mail exclusivo para a conta administrativa.
 
-`conectarBanco()` chama `inicializarBanco()`, que lê/executa o esquema, verifica/adiciona `eh_admin`, cria conta administrativa fixa e produtos quando necessário e pode promover a conta interna se não houver administrador. Até uma consulta ao catálogo pode disparar escritas.
-
-A auditoria não iniciou o servidor nem fez requests à API. O bootstrap é uma limitação atual, preservada nesta revisão. Não aponte o processo para produção e não exponha a conta padrão. Não copie valores fixos para READMEs ou exemplos de variáveis.
+A conexão usada pelo HTTP não executa esquema, seeds ou criação/promoção de contas. Bancos antigos devem ser revisados antes de executar o setup. Nenhum banco de produção foi alterado por esta correção.
 
 ## Autorização e contrato
 
-A sessão PHP identifica o usuário; `exigirLogin()` protege pedidos e `exigirAdmin()` protege produtos. `eh_admin` controla o privilégio. O formulário não substitui a verificação do endpoint.
+A sessão identifica o usuário. `exigirLogin()` protege pedidos e `exigirAdmin()` protege produtos. O campo `eh_admin` controla o privilégio. Após configuração, a leitura do catálogo é `GET /fullstack_mercado_twandi/public/api/index.php?rota=produtos`.
 
-Após preparação local, a leitura do catálogo é `GET /fullstack_mercado_twandi/public/api/index.php?rota=produtos`. Outras rotas estão no README e no roteador; POSTs usam JSON com `Content-Type: application/json`.
-
-O projeto registra pedidos, sem processar pagamentos. Testes e endurecimento do bootstrap são trabalho futuro.
+O projeto registra pedidos sem processar pagamentos. Contas criadas em versões antigas devem ser avaliadas pelo responsável pelo ambiente: a mudança de código não remove nem revoga contas existentes. Históricos Git também podem conter valores antigos.
