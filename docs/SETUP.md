@@ -11,7 +11,7 @@ Requer PHP 8+, PDO MySQL/mbstring e MySQL/MariaDB. Use um banco local novo e iso
 
 O setup CLI cria o esquema, garante a coluna administrativa e inclui produtos demonstrativos. Ele cria uma conta administrativa somente se o e-mail informado ainda não existir. Nunca promove, reseta ou modifica uma conta existente. Se o e-mail já pertencer a um usuário comum, escolha outro e-mail exclusivo para a conta administrativa.
 
-A conexão usada pelo HTTP não executa esquema, seeds ou criação/promoção de contas. Bancos antigos devem ser revisados antes de executar o setup. Nenhum banco de produção foi alterado por esta correção.
+A conexão usada pelo HTTP não executa esquema, seeds ou criação/promoção de contas. Bancos antigos devem ser revisados antes de executar o setup.
 
 ## Autorização e contrato
 
