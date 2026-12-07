@@ -1,127 +1,22 @@
 # Mercado Tawandi
 
-Projeto full stack de mercado online com vitrine de produtos, carrinho, autenticacao, pedidos e painel administrativo. O sistema combina frontend em HTML/CSS/JavaScript com API em PHP e banco MySQL.
+Loja virtual de mercado, com catálogo de produtos, carrinho, cadastro, pedidos e área administrativa. O projeto registra os pedidos, mas não processa pagamentos.
 
-O codigo principal esta em:
+O frontend usa React via CDN. A API foi feita em PHP, com sessões de login e banco MySQL.
 
-```text
-fullstack_mercado_twandi/
+## Preparação local
+
+Use PHP 8 ou superior, PDO MySQL, mbstring e MySQL/MariaDB. Configure as variáveis `DB_*` do [.env.example](.env.example) no ambiente do PHP e crie um banco local novo.
+
+Para preparar o esquema e criar a primeira conta administrativa, defina `SETUP_ADMIN_EMAIL` e `SETUP_ADMIN_PASSWORD` no ambiente. A senha deve ter pelo menos 12 caracteres.
+
+```bash
+php scripts/setup.php
+php -S localhost:8000 -t fullstack_mercado_twandi/public
 ```
 
-## Recursos
+Abra `http://localhost:8000/`. O painel fica em `/admin.php`.
 
-- Home de mercado com catalogo de produtos.
-- Carrinho e criacao de pedidos.
-- Login, registro e logout.
-- Sessao PHP para autenticacao.
-- Painel administrativo.
-- CRUD de produtos para administradores.
-- Seed inicial de admin e produtos.
-- API PHP organizada por rotas.
+O setup só é executado pela linha de comando. Remova as variáveis `SETUP_ADMIN_*` após usá-lo. Ele não promove nem redefine contas existentes.
 
-## Stack
-
-- PHP 8+
-- MySQL
-- PDO
-- HTML5
-- CSS3
-- JavaScript
-- React no catalogo/carrinho
-- XAMPP/phpMyAdmin para ambiente local
-
-## Estrutura
-
-```text
-fullstack_mercado_twandi/
-├── backend/api/
-│   ├── config/
-│   ├── endpoints/
-│   └── index.php
-├── database/
-│   └── schema.sql
-└── public/
-    ├── assets/
-    ├── index.php
-    ├── login.php
-    ├── registro.php
-    └── admin.php
-```
-
-## Banco de dados
-
-Crie o banco:
-
-```text
-mercado_tawandi
-```
-
-Depois importe:
-
-```text
-fullstack_mercado_twandi/database/schema.sql
-```
-
-Configuracao do banco:
-
-```text
-fullstack_mercado_twandi/backend/api/config/database.php
-```
-
-Variaveis aceitas:
-
-- `DB_HOST`
-- `DB_PORT`
-- `DB_NAME`
-- `DB_USER`
-- `DB_PASS`
-
-## Como rodar no XAMPP
-
-1. Coloque `fullstack_mercado_twandi` dentro de `htdocs`.
-2. Inicie Apache e MySQL.
-3. Crie o banco `mercado_tawandi`.
-4. Importe `database/schema.sql`.
-5. Acesse:
-
-```text
-http://localhost/fullstack_mercado_twandi/public/
-```
-
-Painel admin:
-
-```text
-http://localhost/fullstack_mercado_twandi/public/admin.php
-```
-
-## Rotas principais da API
-
-```text
-GET  api/index.php?rota=produtos
-POST api/index.php?rota=auth.login
-POST api/index.php?rota=auth.registrar
-POST api/index.php?rota=auth.logout
-POST api/index.php?rota=pedidos.criar
-GET  api/index.php?rota=admin.produtos.listar
-POST api/index.php?rota=admin.produtos.criar
-POST api/index.php?rota=admin.produtos.atualizar
-POST api/index.php?rota=admin.produtos.excluir
-```
-
-## Inicialização administrativa
-
-A conexão HTTP não inicializa dados nem cria contas. A preparação é explícita por CLI: consulte [configuração local](docs/SETUP.md).
-
-## Status
-
-Implementação demonstrativa full stack para portfólio, com loja, API PHP, autenticacao, pedidos e painel administrativo.
-
-## Arquitetura e contratos
-
-Páginas PHP e React carregado pelo navegador fornecem catálogo/carrinho. `public/api/index.php` encaminha ao roteador `backend/api/index.php`; endpoints usam `lib/auth.php` e PDO. Não há instalação npm ou bundle React neste projeto.
-
-O banco relaciona `usuarios` 1:N `pedidos`, `pedidos` 1:N `pedido_itens` e `produtos` 1:N `pedido_itens`. Pedidos usam transação e valores do catálogo no servidor; não há gateway de pagamento. Confira [configuração e limites](docs/SETUP.md).
-
-## Testes e evolução
-
-A conexão HTTP não inicializa dados nem cria contas. A preparação é explícita por CLI: consulte [configuração local](docs/SETUP.md).
+Veja [configuração e acesso](docs/SETUP.md) para os detalhes de instalação e [rotas da API](fullstack_mercado_twandi/README.md).
